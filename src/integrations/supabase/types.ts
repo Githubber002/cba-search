@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           top_result_id: string | null
           used_semantic: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -105,7 +107,7 @@ export type Database = {
           url: string
         }[]
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {

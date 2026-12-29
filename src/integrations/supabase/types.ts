@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_metadata_refresh: {
+        Row: {
+          authored_title: boolean
+          meta_description: string | null
+          meta_title: string | null
+          post_title: string | null
+          subtitle: string | null
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          authored_title: boolean
+          meta_description?: string | null
+          meta_title?: string | null
+          post_title?: string | null
+          subtitle?: string | null
+          url: string
+        }
+        Update: {
+          authored_title?: boolean
+          meta_description?: string | null
+          meta_title?: string | null
+          post_title?: string | null
+          subtitle?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           content: string
@@ -21,6 +49,8 @@ export type Database = {
           fts: unknown
           id: string
           images: string[] | null
+          meta_description: string | null
+          meta_title: string | null
           published_date: string | null
           subtitle: string | null
           title: string
@@ -35,6 +65,8 @@ export type Database = {
           fts?: unknown
           id?: string
           images?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
           published_date?: string | null
           subtitle?: string | null
           title: string
@@ -48,6 +80,8 @@ export type Database = {
           fts?: unknown
           id?: string
           images?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
           published_date?: string | null
           subtitle?: string | null
           title?: string

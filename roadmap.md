@@ -1,6 +1,5 @@
-# Search improvements
-- [x] Improve query-focused excerpts and topic ordering.
-- [x] Ground AI answers in relevant passages rather than newsletter introductions.
-- [x] Prevent outdated results and distinguish search errors from no matches.
-- [x] Test search logic and verify real searches and filters.- [x] Search natural-language questions by their keywords, with partial-match fallback.
-- [x] Backfill publish dates for all editions and fix masthead-only titles.
+# Archive metadata refresh
+- [ ] Prefer edited newsletter titles, retaining topic-based fallback for generic titles.
+- [ ] Include subtitles, meta titles and meta descriptions in search matching.
+- [ ] Refresh every indexed edition and compare live wording with the old index.
+- [ ] Verify metadata parsing, search results and saved changes.

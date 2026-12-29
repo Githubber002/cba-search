@@ -1,9 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { z } from 'npm:zod@3';
+import { chooseTitle, extractMetadata } from './metadata.ts';
 
 const BASE_URL = 'https://www.crossborderalex.com/p/global-digital-marketing-and-retail-ed';
 const TOTAL_EDITIONS = 165;
@@ -33,6 +31,8 @@ interface Article {
   url: string;
   title: string;
   subtitle: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
   content: string;
   published_date: string | null;
   topics: string[];
@@ -70,14 +70,8 @@ async function parseArticle(url: string): Promise<Article | null> {
     
     const html = await response.text();
 
-    // Extract original title (used as fallback)
-    const titleMatch = html.match(/<h1[^>]*class="[^"]*post-title[^"]*"[^>]*>([^<]+)<\/h1>/i) ||
-                      html.match(/<title>([^<|]+)/i);
-    const originalTitle = titleMatch ? titleMatch[1].trim() : 'Untitled';
-
-    // Extract subtitle
-    const subtitleMatch = html.match(/<h3[^>]*class="[^"]*subtitle[^"]*"[^>]*>([^<]+)<\/h3>/i);
-    const subtitle = subtitleMatch ? subtitleMatch[1].trim() : null;
+    const metadata = extractMetadata(html);
+    const subtitle = metadata.subtitle;
 
     // Extract date: Substack exposes it in structured data; the datetime attribute is a legacy fallback
     const dateMatch = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/) ||
@@ -115,8 +109,7 @@ async function parseArticle(url: string): Promise<Article | null> {
 
     // Fallback: meta description
     if (!content || content.length < 100) {
-      const metaMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/i);
-      if (metaMatch) content = metaMatch[1];
+      if (metadata.meta_description) content = metadata.meta_description;
     }
 
     // Extract H4 headings as topics
@@ -145,10 +138,8 @@ async function parseArticle(url: string): Promise<Article | null> {
       t => !BOILERPLATE_TOPICS.some(bp => t.toLowerCase().includes(bp))
     );
     
-    // Use up to 2 meaningful topics joined, or fall back to original title
-    const title = meaningfulTopics.length > 0
-      ? meaningfulTopics.slice(0, 2).join(' · ')
-      : originalTitle;
+    // Preserve authored headlines; topics are a fallback for generic mastheads.
+    const title = chooseTitle(metadata.postTitle, meaningfulTopics);
 
     // Extract images
     const imgMatches = html.matchAll(/<img[^>]*src="(https:\/\/substackcdn\.com\/image\/fetch\/[^"]+)"/gi);
@@ -161,6 +152,8 @@ async function parseArticle(url: string): Promise<Article | null> {
         url,
         title,
         subtitle,
+        meta_title: metadata.meta_title,
+        meta_description: metadata.meta_description,
         content: content.slice(0, 5000),
         published_date,
         topics: cleanTopics,
@@ -182,19 +175,28 @@ Deno.serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    // Only trusted indexing callers may modify the public archive.
+    const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
+    const cronSecret = Deno.env.get('LOVABLE_CRON_SECRET');
+    if (!token || !(token === supabaseServiceKey || (cronSecret && token === cronSecret))) {
+      return new Response(JSON.stringify({ success: false, error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Parse request body for batch processing
-    let startIndex = 0;
-    let batchSize = 30;
-    
+    const schema = z.object({ startIndex: z.number().int().min(0).max(TOTAL_EDITIONS).default(0), batchSize: z.number().int().min(1).max(30).default(30) });
+    let body: unknown;
     try {
-      const body = await req.json();
-      if (body.startIndex !== undefined) startIndex = body.startIndex;
-      if (body.batchSize) batchSize = body.batchSize;
+      const text = await req.text();
+      body = text.trim() ? JSON.parse(text) : {};
     } catch {
-      // No body, use defaults
+      return new Response(JSON.stringify({ success: false, error: 'Invalid JSON' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
+    const parsed = schema.safeParse(body);
+    if (!parsed.success) return new Response(JSON.stringify({ success: false, error: parsed.error.flatten().fieldErrors }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const { startIndex, batchSize } = parsed.data;
 
     // Get all article URLs by generating them
     const allUrls = generateAllArticleUrls();

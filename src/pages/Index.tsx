@@ -200,6 +200,7 @@ const Index = () => {
                 { t: 'Cross-border / Marketplace Strategy Lead', d: 'Amazon, Shopify, TikTok Shop, Mercado Libre — platform or brand side.' },
                 { t: 'Director of Digital / Omnichannel', d: 'Retailers where online ↔ offline really matters.' },
                 { t: 'Principal Product Manager, International', d: 'Discovery vocabulary plus global market sense — a rare combo.' },
+                { t: 'Marketing Engineer', d: 'Connects marketing strategy with data, automation and AI — turning tools and experiments into practical commerce improvements.' },
                 { t: 'AI-for-Commerce Advisor / Fractional CMO', d: 'The weekly synthesis reads like client-grade strategy work.' },
                 { t: 'Subject Matter Expert — Cross-border Commerce', d: 'Go-to internal expert for global e-commerce, marketplaces and localization decisions.' },
                 { t: 'Country / Regional Expert — APAC, MENA, LATAM & Europe', d: 'Deep on-the-ground reading of China, Korea, Japan, SEA, India, Gulf, LATAM and European markets.' },

@@ -1,15 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
 /* Crossborder Alex Theme - Modern Global Commerce */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 @layer base {
   :root {
     /* Modern professional palette inspired by Shanghai skyline */
-    --background: 220 25% 97%;
-    --foreground: 220 30% 20%;
+    --background: 40 30% 97%;
+    --foreground: 222 30% 17%;
 
     --card: 0 0% 100%;
     --card-foreground: 220 30% 20%;
@@ -17,13 +18,13 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 30% 20%;
 
-    --primary: 210 60% 45%;
+    --primary: 216 66% 36%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 15% 92%;
     --secondary-foreground: 220 30% 30%;
 
-    --muted: 220 15% 94%;
+    --muted: 40 18% 94%;
     --muted-foreground: 220 15% 45%;
 
     --accent: 25 90% 55%;
@@ -32,7 +33,7 @@
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
+    --border: 35 15% 86%;
     --input: 220 15% 92%;
     --ring: 210 60% 45%;
 

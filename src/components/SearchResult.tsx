@@ -42,7 +42,7 @@ export const SearchResult = ({
   const filteredTopics = [...new Set(topics?.filter(t => t.toLowerCase() !== 'discussion about this post') || [])]
     .sort((a, b) => Number(matchesQuery(b, searchQuery || '')) - Number(matchesQuery(a, searchQuery || '')));
   const [showAllTopics, setShowAllTopics] = useState(false);
-  const visibleTopics = showAllTopics ? filteredTopics : filteredTopics.slice(0, 8);
+  const visibleTopics = showAllTopics ? filteredTopics : filteredTopics.slice(0, 3);
 
   const toggleTopic = (i: number) => {
     setExpandedTopics(prev => {
@@ -53,14 +53,14 @@ export const SearchResult = ({
   };
 
   return (
-    <article className="group relative p-5 sm:p-6 bg-card rounded-lg border border-border transition-all duration-200 hover:shadow-soft hover:border-primary/30">
+    <article className="group relative py-7 sm:py-8 bg-transparent border-b border-border transition-colors">
       <a 
         href={url} 
         target="_blank" 
         rel="noopener noreferrer"
         className="block"
       >
-        <h3 className="font-display text-lg sm:text-xl text-foreground group-hover:text-primary transition-colors leading-snug">
+        <h3 className="font-display text-xl sm:text-2xl text-foreground group-hover:text-primary transition-colors leading-snug">
           {title}
         </h3>
         
@@ -74,7 +74,7 @@ export const SearchResult = ({
           if (!text) return null;
           return (
             <div className="mt-3">
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed line-clamp-3">
                 {renderHighlighted(text, searchQuery)}
               </p>
             </div>
@@ -85,8 +85,8 @@ export const SearchResult = ({
 
         {/* Topics as scannable list with search highlighting */}
         {filteredTopics.length > 0 && (
-          <div className="mt-3 space-y-1">
-            <span className="text-xs uppercase tracking-wider text-muted-foreground/70">In this edition</span>
+          <div className="mt-4 space-y-1">
+            <span className="text-xs uppercase tracking-wider text-muted-foreground/70">Inside this edition</span>
             <ul className="space-y-0.5">
               {visibleTopics.map((topic, index) => {
                 const isMatch = searchQuery ? matchesQuery(topic, searchQuery) : false;
@@ -134,10 +134,10 @@ export const SearchResult = ({
                   </li>
                 );
               })}
-              {filteredTopics.length > 8 && (
+              {filteredTopics.length > 3 && (
                 <li className="text-xs text-muted-foreground/60 pl-5">
                   <Button variant="link" size="sm" onClick={() => setShowAllTopics(value => !value)} className="h-auto px-0 py-1">
-                    {showAllTopics ? 'Fewer topics' : `+${filteredTopics.length - 8} more topics`}
+                    {showAllTopics ? 'Fewer topics' : `+${filteredTopics.length - 3} more topics`}
                   </Button>
                 </li>
               )}
@@ -151,7 +151,7 @@ export const SearchResult = ({
             {images.slice(0, 3).map((img, index) => (
               <div 
                 key={index}
-                className="relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden bg-muted rounded-lg flex-shrink-0"
+                className="relative w-12 h-12 sm:w-14 sm:h-14 overflow-hidden bg-muted rounded-lg flex-shrink-0"
               >
                 <img
                   src={img}
@@ -167,7 +167,7 @@ export const SearchResult = ({
           </div>
         )}
         
-        <div className="mt-4 flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-muted-foreground">
           {publishedDate && (
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />

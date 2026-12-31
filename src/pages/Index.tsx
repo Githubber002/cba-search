@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Globe, Sparkles, Database, Plane, Ship, ArrowRight } from 'lucide-react';
+import { Globe, Sparkles, Database, ArrowRight } from 'lucide-react';
 import bannerBg from '@/assets/banner-bg.png';
 import { SearchBar } from '@/components/SearchBar';
 import { supabase } from '@/integrations/supabase/client';
@@ -48,17 +48,10 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen gradient-warm relative overflow-hidden">
-      {/* Subtle floating elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <Globe className="absolute top-[15%] right-[10%] w-32 h-32 sm:w-48 sm:h-48 text-primary animate-float" style={{ animationDelay: '0s' }} />
-        <Plane className="absolute bottom-[25%] left-[8%] w-16 h-16 sm:w-24 sm:h-24 text-primary animate-float" style={{ animationDelay: '2s' }} />
-        <Ship className="absolute top-[60%] right-[5%] w-20 h-20 sm:w-28 sm:h-28 text-primary animate-float" style={{ animationDelay: '4s' }} />
-      </div>
-
-      <div className="container max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative z-10">
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      <div className="container max-w-6xl mx-auto px-5 sm:px-10 py-6 sm:py-8 relative z-10">
         {/* Header */}
-        <header className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-12 sm:mb-20">
+        <header className="flex flex-wrap justify-between items-center gap-4 border-b border-border pb-6 mb-10 sm:mb-14">
           <div className="flex items-center gap-3">
             <div className="relative">
               <Globe className="w-7 h-7 sm:w-8 sm:h-8 text-primary" />
@@ -68,7 +61,7 @@ const Index = () => {
               Crossborder Alex
             </span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-card rounded-full shadow-soft border border-border">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-transparent rounded-md">
             <Database className="w-4 h-4 text-muted-foreground" />
             <span className="text-sm text-muted-foreground">
               {articleCount} articles indexed
@@ -77,25 +70,24 @@ const Index = () => {
         </header>
 
         {/* Hero */}
-        <main className="flex flex-col items-center text-center pt-4 sm:pt-8 pb-16 sm:pb-24">
+        <main className="flex flex-col items-start text-left pt-2 pb-12 sm:pb-16">
           <div className="animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-8">
+            <div className="inline-flex items-center gap-2 text-primary text-xs uppercase tracking-[0.18em] font-medium mb-6">
               <Sparkles className="w-4 h-4" />
-              AI-Powered Semantic Search
+              The Crossborder Alex research desk
             </div>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground leading-tight mb-6 text-balance animate-fade-in-up px-2" style={{ animationDelay: '100ms' }}>
-            Your Gateway to
-            <span className="text-primary block mt-1">Global E-Commerce Intelligence</span>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground leading-tight mb-5 text-balance animate-fade-in-up max-w-3xl" style={{ animationDelay: '100ms' }}>
+            Global commerce.
+            <span className="text-primary block mt-1">A world of perspectives.</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mb-10 animate-fade-in-up leading-relaxed px-2" style={{ animationDelay: '200ms' }}>
-            Explore {articleCount}+ articles on international expansion, cross-border logistics, 
-            localization strategies, and emerging markets.
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-8 animate-fade-in-up leading-relaxed" style={{ animationDelay: '200ms' }}>
+            Search {articleCount} editions of Alex Baar’s newsletter. Find ideas, firsthand observations and practical insights on marketing, retail, AI and international growth.
           </p>
 
-          <div className="w-full max-w-2xl animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+          <div className="w-full max-w-3xl animate-fade-in-up" style={{ animationDelay: '300ms' }}>
             <SearchBar 
               onSearch={handleSearch} 
               isLoading={isLoading}
@@ -105,13 +97,13 @@ const Index = () => {
           </div>
 
           {/* Category chips */}
-          <div className="mt-12 sm:mt-16 animate-fade-in-up px-2" style={{ animationDelay: '400ms' }}>
-            <p className="text-sm text-muted-foreground mb-5 flex items-center justify-center gap-2">
+          <div className="mt-8 animate-fade-in-up max-w-3xl" style={{ animationDelay: '400ms' }}>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
               <span className="w-8 h-px bg-border" />
-              Popular Topics
+              Explore a topic
               <span className="w-8 h-px bg-border" />
             </p>
-            <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap justify-start gap-2">
               {[
                 { label: 'international expansion', icon: '🌍' },
                 { label: 'AI in retail', icon: '🤖' },
@@ -129,7 +121,7 @@ const Index = () => {
                 <button
                   key={label}
                   onClick={() => handleSearch(label)}
-                  className="group px-4 py-2 bg-card rounded-full border border-border text-sm text-muted-foreground hover:text-primary hover:border-primary hover:shadow-soft transition-all flex items-center gap-2"
+                  className="group px-3 py-1.5 bg-card rounded-md border border-border text-xs sm:text-sm text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center gap-2"
                 >
                   <span>{icon}</span>
                   {label}
@@ -141,15 +133,15 @@ const Index = () => {
 
           {/* Archive banner with background image */}
           <div
-            className="relative mt-12 sm:mt-16 w-full max-w-2xl rounded-xl overflow-hidden animate-fade-in-up"
+            className="relative mt-10 w-full rounded-lg overflow-hidden animate-fade-in-up"
             style={{ animationDelay: '450ms' }}
           >
             <img
               src={bannerBg}
               alt=""
-              className="w-full h-32 sm:h-40 object-cover"
+              className="w-full h-28 sm:h-32 object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/60 to-transparent" />
             <a
               href="https://www.crossborderalex.com/archive"
               target="_blank"
@@ -157,17 +149,17 @@ const Index = () => {
               className="absolute inset-0 flex items-center justify-between gap-4 px-6 group"
             >
               <div>
-                <p className="text-base sm:text-lg font-display font-medium text-white drop-shadow-md">Browse the full newsletter archive</p>
-                <p className="text-xs sm:text-sm text-white/80 mt-1">Read all editions on crossborderalex.com</p>
+                <p className="text-base sm:text-lg font-display font-medium text-primary-foreground drop-shadow-md">Browse the full newsletter archive</p>
+                <p className="text-xs sm:text-sm text-primary-foreground/80 mt-1">Read all editions on crossborderalex.com</p>
               </div>
-              <ArrowRight className="w-6 h-6 text-white/80 group-hover:text-white group-hover:translate-x-1 transition-all flex-shrink-0" />
+              <ArrowRight className="w-6 h-6 text-primary-foreground/80 group-hover:text-primary-foreground group-hover:translate-x-1 transition-all flex-shrink-0" />
             </a>
           </div>
         </main>
 
         {/* Reader profile / "what jobs fit Alex" — synthesized from the indexed archive */}
         <section className="mb-16 sm:mb-24 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-          <div className="bg-card border border-border rounded-2xl shadow-soft p-6 sm:p-10">
+          <div className="bg-card border-t-2 border-primary rounded-lg p-6 sm:p-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium mb-2">
               <Sparkles className="w-3 h-3" />
               Synthesized from {articleCount} editions
@@ -176,7 +168,7 @@ const Index = () => {
               AI-analyzed by reading every edition in the archive.
             </p>
             <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
-              What this archive says about Alex Baar
+              About Alex Baar
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
               After {articleCount} editions, the archive reads as distinctly global-first and Asia-deep — China,
@@ -208,7 +200,7 @@ const Index = () => {
                 { t: 'Business Expert / Commercial Strategist', d: 'Translates market signals into pricing, channel mix and go-to-market calls. Open to relocating.' },
                 { t: 'Editor / Analyst at a Commerce Research Outlet', d: 'The archive functions as a research portfolio.' },
               ].map((r) => (
-                <li key={r.t} className="flex gap-3 p-4 bg-background rounded-lg border border-border">
+                <li key={r.t} className="flex gap-3 p-4 bg-background rounded-md border border-border">
                   <ArrowRight className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-medium text-foreground text-sm">{r.t}</p>

@@ -145,9 +145,9 @@ const SearchResults = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
+      <div className="container max-w-5xl mx-auto px-5 sm:px-10 py-5 sm:py-8">
         {/* Header */}
-        <header className="flex items-center gap-2 sm:gap-4 mb-6 sm:mb-8">
+        <header className="flex items-center gap-2 sm:gap-4 border-b border-border pb-5 mb-6 sm:mb-8">
           <Button variant="outline" size="icon" aria-label="Back to home"
             onClick={() => navigate('/')}
             className="p-1.5 sm:p-2 border-2 border-border hover:border-accent hover:text-accent transition-colors flex-shrink-0"
@@ -156,7 +156,7 @@ const SearchResults = () => {
           </Button>
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
-            <span className="font-body text-sm sm:text-lg uppercase tracking-wider truncate">Crossborder Alex Search</span>
+            <span className="font-display text-lg sm:text-xl truncate">Crossborder Alex</span>
           </div>
         </header>
 
@@ -201,7 +201,7 @@ const SearchResults = () => {
             <>
               {results.length > 0 && (
                 <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                  <p className="font-body text-sm sm:text-lg text-muted-foreground uppercase">
+                  <p className="font-body text-sm text-muted-foreground">
                     {visibleResults.length} of {results.length} result{results.length !== 1 ? 's' : ''} for "{query}"
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -233,10 +233,9 @@ const SearchResults = () => {
 
               {/* Topic filter chips */}
               {topicFacets.length > 0 && (
-                <div className="mb-5 flex flex-wrap items-center gap-2">
-                  <span className="font-body text-xs uppercase tracking-wider text-muted-foreground mr-1">
-                    Filter by topic:
-                  </span>
+                <details className="mb-6 border-y border-border py-3">
+                  <summary className="cursor-pointer text-sm text-muted-foreground">Filter by topic {activeTopics.length > 0 ? `(${activeTopics.length} selected)` : `(${topicFacets.length})`}</summary>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                   {topicFacets.map(([topic, count]) => {
                     const active = activeTopics.includes(topic);
                     return (
@@ -270,7 +269,8 @@ const SearchResults = () => {
                       Clear
                     </Button>
                   )}
-                </div>
+                  </div>
+                </details>
               )}
 
 
@@ -295,7 +295,7 @@ const SearchResults = () => {
                 </div>
               )}
 
-              <div className="space-y-3 sm:space-y-4 animate-stagger">
+              <div className="animate-stagger">
                 {visibleResults.map((article) => (
                   <SearchResult
                     key={article.id}

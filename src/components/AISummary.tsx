@@ -14,10 +14,10 @@ interface AISummaryProps {
 export const AISummary = ({ summary, sources, isLoading }: AISummaryProps) => {
   if (isLoading) {
     return (
-      <div className="p-5 sm:p-6 bg-primary/5 border border-primary/20 rounded-xl animate-pulse">
+      <div className="p-5 sm:p-7 bg-card border border-border border-l-4 border-l-primary rounded-lg animate-pulse">
         <div className="flex items-center gap-2 mb-3">
           <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium text-primary uppercase tracking-wide">AI Summary</span>
+          <span className="text-sm font-medium text-primary uppercase tracking-wide">What the archive says</span>
         </div>
         <div className="space-y-2">
           <div className="h-4 bg-primary/10 rounded w-full" />
@@ -69,26 +69,26 @@ export const AISummary = ({ summary, sources, isLoading }: AISummaryProps) => {
   };
 
   return (
-    <div className="p-5 sm:p-6 bg-primary/5 border border-primary/20 rounded-xl">
+    <div className="p-5 sm:p-7 bg-card border border-border border-l-4 border-l-primary rounded-lg">
       <div className="flex items-center gap-2 mb-3">
         <Sparkles className="w-4 h-4 text-primary" />
-        <span className="text-sm font-medium text-primary uppercase tracking-wide">AI Summary</span>
+        <span className="text-sm font-medium text-primary uppercase tracking-wide">What the archive says</span>
       </div>
       <p className="text-foreground leading-relaxed mb-2">{renderSummaryWithCitations()}</p>
-      <p className="text-xs text-muted-foreground mb-4 italic">
-        Click a numbered citation or a source below to read the full article.
+      <p className="text-xs text-muted-foreground mb-4">
+        AI synthesis · Follow a numbered citation to read the original edition.
       </p>
       {sources && sources.length > 0 && (
         <div className="border-t border-primary/10 pt-3">
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Sources</p>
-          <div className="flex flex-col gap-2">
+          <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Read the source editions</p>
+          <div className="grid sm:grid-cols-2 gap-2">
             {sources.map((source, i) => (
               <a
                 key={i}
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-start gap-2 px-3 py-2 bg-card border border-border rounded-lg text-xs sm:text-sm text-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all"
+                className="group inline-flex items-start gap-2 px-3 py-2 bg-background border border-border rounded-md text-xs sm:text-sm text-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all"
               >
                 <span className="inline-flex items-center justify-center min-w-[1.4rem] h-5 px-1.5 text-xs font-medium bg-primary text-primary-foreground rounded-full flex-shrink-0 mt-0.5">
                   {i + 1}

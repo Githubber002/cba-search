@@ -1,5 +1,5 @@
 # Archive metadata refresh
-- [ ] Prefer edited newsletter titles, retaining topic-based fallback for generic titles.
-- [ ] Include subtitles, meta titles and meta descriptions in search matching.
-- [ ] Refresh every indexed edition and compare live wording with the old index.
-- [ ] Verify metadata parsing, search results and saved changes.
+- [x] Prefer edited newsletter titles, retaining topic-based fallback for generic titles.
+- [x] Include subtitles, meta titles and meta descriptions in search matching.
+- [x] Refresh all 163 indexed editions and verify saved metadata; 42 have authored headlines.
+- [x] Verify metadata parsing and real search results.

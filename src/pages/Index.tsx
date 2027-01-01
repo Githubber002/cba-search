@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Globe, Sparkles, Database, ArrowRight } from 'lucide-react';
 import bannerBg from '@/assets/banner-bg.png';
 import { SearchBar } from '@/components/SearchBar';
+import { FeaturedIssues } from '@/components/FeaturedIssues';
 import { supabase } from '@/integrations/supabase/client';
 import { TOPIC_SUGGESTIONS } from '@/lib/topics';
 
@@ -95,6 +96,8 @@ const Index = () => {
             </div>
           </div>
 
+          <FeaturedIssues />
+
           {/* Archive banner with background image */}
           <div
             className="relative mt-10 w-full rounded-lg overflow-hidden animate-fade-in-up"
@@ -121,60 +124,27 @@ const Index = () => {
           </div>
         </main>
 
-        {/* Reader profile / "what jobs fit Alex" — synthesized from the indexed archive */}
-        <section className="mb-16 sm:mb-24 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-          <div className="bg-card border-t-2 border-primary rounded-lg p-6 sm:p-10">
-            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
-              About Alex Baar
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              The archive reads as distinctly global-first and Asia-deep — China,
-              Korea, Japan, SEA, India, MENA and LATAM all show up weekly — paired with a strong
-              <span className="text-foreground font-medium"> European commerce</span> backbone.
-              That makes the profile especially valuable as an <span className="text-foreground font-medium">inbound-to-Europe</span> bridge:
-              helping brands and governments outside the EU understand how to sell into, partner
-              with, or expand into European markets. Cross-functional by instinct: performance
-              marketing, SEO, UX, product discovery, retail, payments and AI tooling sit side by
-              side. The tone is opinionated and practical — issues get framed, judged and
-              prescribed rather than merely reported. AI is treated as a tool, not a trend. And
-              culture is handled as a first-class variable in commerce, not an afterthought.
-              Flexible on location and <span className="text-foreground font-medium">open to relocating abroad</span> for the right mandate.
-            </p>
-
-
-            <h3 className="font-display text-lg text-foreground mb-3">Roles that fit that profile</h3>
-            <ul className="grid sm:grid-cols-2 gap-3 mb-6">
-              {[
-                { t: 'International Growth Lead / Strategic Operator', d: 'Hands-on in APAC, MENA, LATAM — effective in orgs with low politics and high autonomy.' },
-                { t: 'Cross-border / Marketplace Strategy Lead', d: 'Amazon, Shopify, TikTok Shop, Mercado Libre — platform or brand side.' },
-                { t: 'Director of Digital / Omnichannel', d: 'Retailers where online ↔ offline really matters.' },
-                { t: 'Principal Product Manager, International', d: 'Discovery vocabulary plus global market sense — a rare combo.' },
-                { t: 'Marketing Engineer', d: 'Connects marketing strategy with data, automation and AI — turning tools and experiments into practical commerce improvements.' },
-                { t: 'AI-for-Commerce Advisor / Fractional CMO', d: 'The weekly synthesis reads like client-grade strategy work.' },
-                { t: 'Subject Matter Expert — Cross-border Commerce', d: 'Go-to internal expert for global e-commerce, marketplaces and localization decisions.' },
-                { t: 'Country / Regional Expert — APAC, MENA, LATAM & Europe', d: 'Deep on-the-ground reading of China, Korea, Japan, SEA, India, Gulf, LATAM and European markets.' },
-                { t: 'Inbound-to-Europe Expansion Lead', d: 'Helping non-EU brands, marketplaces and trade bodies enter and scale across European markets.' },
-                { t: 'Business Expert / Commercial Strategist', d: 'Translates market signals into pricing, channel mix and go-to-market calls. Open to relocating.' },
-                { t: 'Editor / Analyst at a Commerce Research Outlet', d: 'The archive functions as a research portfolio.' },
-              ].map((r) => (
-                <li key={r.t} className="flex gap-3 p-4 bg-background rounded-md border border-border">
-                  <ArrowRight className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="font-medium text-foreground text-sm">{r.t}</p>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{r.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <p className="text-sm text-muted-foreground italic border-l-2 border-primary pl-4">
-              The honest read: a <span className="text-foreground font-medium">generalist</span> and <span className="text-foreground font-medium">connective operator</span> —
-              someone who naturally sits between regions, between functions, and between AI and humans.
-              A poor fit for single-market IC roles; a strong match for international scale-ups,
-              marketplaces and advisory work.
-            </p>
-          </div>
-        </section>
+        <p className="mb-8 text-center text-sm text-muted-foreground">
+          Made by Alex Baar.{' '}
+          <a
+            href="https://www.crossborderalex.com/about"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline font-medium"
+          >
+            Read more about me
+          </a>
+          , or{' '}
+          <a
+            href="https://www.crossborderalex.com/p/helloooo-global-marketing-and-e-commerce"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:underline font-medium"
+          >
+            see what AI says about me
+          </a>
+          {' '}after reading 166 issues.
+        </p>
 
         {/* Footer */}
         <footer className="text-center text-sm text-muted-foreground flex flex-col items-center gap-3">

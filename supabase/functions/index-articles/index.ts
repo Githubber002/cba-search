@@ -4,7 +4,7 @@ import { z } from 'npm:zod@3';
 import { chooseTitle, extractMetadata } from './metadata.ts';
 
 const BASE_URL = 'https://www.crossborderalex.com/p/global-digital-marketing-and-retail-ed';
-const TOTAL_EDITIONS = 165;
+const TOTAL_EDITIONS = 166;
 
 // Known URL exceptions (edition number -> full URL)
 const URL_EXCEPTIONS: Record<number, string> = {

@@ -90,35 +90,17 @@ export const SearchBar = ({
     }
     const timer = setTimeout(async () => {
       const like = `%${q}%`;
-      const { data } = await supabase
-        .from('articles')
-        .select('id, title, url, topics')
-        .ilike('title', like)
-        .limit(6);
+      const [{ data }, { data: sectionRows }] = await Promise.all([
+        supabase.from('issues').select('id, title, url').ilike('title', like).order('published_date', { ascending: false }).limit(6),
+        supabase.from('issue_sections').select('heading').ilike('heading', like).limit(30),
+      ]);
 
       setTitles(
         (data || []).map((a) => ({ id: a.id, title: a.title, url: a.url }))
       );
 
-      // Derive matching topics from those rows + a broader topic query
-      const { data: topicRows } = await supabase
-        .from('articles')
-        .select('topics')
-        .contains('topics', [q.toLowerCase()])
-        .limit(20);
-
       const set = new Set<string>();
-      const lq = q.toLowerCase();
-      (data || []).forEach((a: { topics?: string[] | null }) => {
-        (a.topics || []).forEach((t) => {
-          if (t.toLowerCase().includes(lq)) set.add(t);
-        });
-      });
-      (topicRows || []).forEach((r: { topics?: string[] | null }) => {
-        (r.topics || []).forEach((t) => {
-          if (t.toLowerCase().includes(lq)) set.add(t);
-        });
-      });
+      (sectionRows || []).forEach((row) => set.add(row.heading));
       setTopics(Array.from(set).slice(0, 6));
     }, 180);
 

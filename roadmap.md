@@ -1,4 +1,11 @@
-# Editorial design preview
-- [x] Restyle homepage as an editorial research desk, keeping the profile and archive link.
-- [x] Simplify results, topic controls and AI source presentation without changing search ranking.
-- [x] Check desktop and mobile search, topic expansion and filters. Not published.
+# Section-level search
+- [x] New index tables next to the current one (issues, issue_sections)
+- [x] Indexer: sitemap + posts API, 5 at a time, retries, closing block removed, sections <= 400 words
+- [x] Full load of all issues into the new index and check it
+- [x] Embeddings for sections (approved by Alex) and meaning search
+- [x] Search function on sections: full-text for AI answer, related issues only when related, no-match state
+- [x] Results page: issue title, date, section heading, excerpt, link; three topic suggestions when nothing matches
+- [x] Homepage: count from new index, About block text changes; bold marks in AI answer
+- [x] Weekly job adds only new issues
+- [x] Test the five searches and report top 3 each
+- Keep: table article_metadata_refresh (Alex drops it later); old index and functions stay until publish

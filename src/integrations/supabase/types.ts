@@ -91,6 +91,85 @@ export type Database = {
         }
         Relationships: []
       }
+      issue_sections: {
+        Row: {
+          content: string
+          embedding: string | null
+          fts: unknown
+          heading: string
+          id: string
+          issue_context: string
+          issue_id: string
+          seq: number
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          embedding?: string | null
+          fts?: never
+          heading: string
+          id?: string
+          issue_context?: string
+          issue_id: string
+          seq: number
+        }
+        Update: {
+          content?: string
+          embedding?: string | null
+          fts?: never
+          heading?: string
+          id?: string
+          issue_context?: string
+          issue_id?: string
+          seq?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "issue_sections_issue_id_fkey"
+            columns: ["issue_id"]
+            isOneToOne: false
+            referencedRelation: "issues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      issues: {
+        Row: {
+          created_at: string
+          id: string
+          images: string[]
+          published_date: string | null
+          slug: string
+          subtitle: string | null
+          title: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          images?: string[]
+          published_date?: string | null
+          slug: string
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          images?: string[]
+          published_date?: string | null
+          slug?: string
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       search_logs: {
         Row: {
           created_at: string
@@ -127,6 +206,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      match_sections: {
+        Args: { max_results?: number; query_embedding: string }
+        Returns: {
+          content: string
+          heading: string
+          images: string[]
+          issue_id: string
+          published_date: string
+          rank: number
+          section_id: string
+          seq: number
+          subtitle: string
+          title: string
+          url: string
+        }[]
+      }
       search_articles: {
         Args: { max_results?: number; search_query: string }
         Returns: {
@@ -141,8 +236,29 @@ export type Database = {
           url: string
         }[]
       }
+      search_sections: {
+        Args: { max_results?: number; search_query: string }
+        Returns: {
+          content: string
+          heading: string
+          images: string[]
+          issue_id: string
+          published_date: string
+          rank: number
+          section_id: string
+          seq: number
+          subtitle: string
+          title: string
+          url: string
+        }[]
+      }
+      set_section_embeddings: { Args: { p_embeddings: Json }; Returns: number }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      upsert_issue: {
+        Args: { p_issue: Json; p_sections: Json }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

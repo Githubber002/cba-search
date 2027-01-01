@@ -93,3 +93,26 @@ export function hasValidCitations(summary: string, sourceCount: number): boolean
   const citations = [...summary.matchAll(/\[(\d+)\]/g)];
   return citations.length > 0 && citations.every(match => Number(match[1]) >= 1 && Number(match[1]) <= sourceCount);
 }
+
+/** A section counts as a real answer from this relevance score upward; anything lower is not shown as a result. */
+export const GOOD_MATCH_SCORE = 0.6;
+export function isGoodMatch(score: number): boolean {
+  return Number.isFinite(score) && score >= GOOD_MATCH_SCORE;
+}
+
+/** Below this embedding similarity even the closest section is not about the search (nonsense searches top out near 0.57, real ones start near 0.70). */
+export const MIN_MEANING_SIMILARITY = 0.62;
+export function hasMeaningMatch(similarity: number): boolean {
+  return Number.isFinite(similarity) && similarity >= MIN_MEANING_SIMILARITY;
+}
+
+/** Topics to offer when nothing matches well: those sharing a search word first, then the list's own order. */
+export function suggestTopics(query: string, topics: string[], count = 3): string[] {
+  const terms = queryTerms(query);
+  const score = (topic: string) => terms.filter(term => topic.toLowerCase().includes(term)).length;
+  return topics
+    .map((topic, index) => ({ topic, index, score: score(topic) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, count)
+    .map(entry => entry.topic);
+}

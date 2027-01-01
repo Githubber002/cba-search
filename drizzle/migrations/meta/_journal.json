@@ -8,6 +8,20 @@
       "when": 1798511686917,
       "tag": "0000_search_newsletter_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798788474983,
+      "tag": "0001_issue_sections_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798788636698,
+      "tag": "0002_issue_section_embeddings",
+      "breakpoints": true
     }
   ]
 }

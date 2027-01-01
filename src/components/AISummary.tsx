@@ -30,43 +30,28 @@ export const AISummary = ({ summary, sources, isLoading }: AISummaryProps) => {
 
   if (!summary) return null;
 
-  // Parse inline [1], [2] citations and turn them into anchor links to sources
-  const renderSummaryWithCitations = () => {
-    if (!sources || sources.length === 0) return summary;
-
-    const parts: (string | JSX.Element)[] = [];
-    const regex = /\[(\d+)\]/g;
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
-    let key = 0;
-
-    while ((match = regex.exec(summary)) !== null) {
-      const num = parseInt(match[1], 10);
-      const source = sources[num - 1];
-      if (match.index > lastIndex) {
-        parts.push(summary.slice(lastIndex, match.index));
-      }
-      if (source) {
-        parts.push(
-          <a
-            key={key++}
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={source.title}
-            className="inline-flex items-center justify-center min-w-[1.4rem] h-5 px-1.5 mx-0.5 text-xs font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/80 transition-colors align-baseline no-underline"
-          >
-            {num}
-          </a>
-        );
-      } else {
-        parts.push(match[0]);
-      }
-      lastIndex = regex.lastIndex;
-    }
-    if (lastIndex < summary.length) parts.push(summary.slice(lastIndex));
-    return parts;
-  };
+  // Turn [1], [2] citations into links to their sources and **bold** marks into bold text.
+  const renderSummaryWithCitations = () =>
+    summary.split(/(\*\*[^*]+\*\*|\[\d+\])/g).map((part, key) => {
+      const bold = part.match(/^\*\*([^*]+)\*\*$/);
+      if (bold) return <strong key={key}>{bold[1]}</strong>;
+      const citation = part.match(/^\[(\d+)\]$/);
+      const num = citation ? parseInt(citation[1], 10) : 0;
+      const source = citation ? sources?.[num - 1] : undefined;
+      if (!source) return part.replace(/\*\*/g, '');
+      return (
+        <a
+          key={key}
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={source.title}
+          className="inline-flex items-center justify-center min-w-[1.4rem] h-5 px-1.5 mx-0.5 text-xs font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/80 transition-colors align-baseline no-underline"
+        >
+          {num}
+        </a>
+      );
+    });
 
   return (
     <div className="p-5 sm:p-7 bg-card border border-border border-l-4 border-l-primary rounded-lg">

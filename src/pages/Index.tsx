@@ -4,43 +4,20 @@ import { Globe, Sparkles, Database, ArrowRight } from 'lucide-react';
 import bannerBg from '@/assets/banner-bg.png';
 import { SearchBar } from '@/components/SearchBar';
 import { supabase } from '@/integrations/supabase/client';
+import { TOPIC_SUGGESTIONS } from '@/lib/topics';
 
 const Index = () => {
   const navigate = useNavigate();
-  const [articleCount, setArticleCount] = useState(0);
+  const [articleCount, setArticleCount] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    const fetchArticleCount = async () => {
-      const { count } = await supabase
-        .from('articles')
-        .select('*', { count: 'exact', head: true });
-      setArticleCount(count || 0);
-    };
-
-    fetchArticleCount();
-
-    // Refresh the count whenever articles are inserted/updated/deleted
-    // (e.g. after a new edition is indexed), but debounce bursts.
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-    const queueArticleCountRefresh = () => {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(fetchArticleCount, 300);
-    };
-
-    const channel = supabase
-      .channel('articles-count')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'articles' },
-        queueArticleCountRefresh
-      )
-      .subscribe();
-
-    return () => {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      supabase.removeChannel(channel);
-    };
+    let cancelled = false;
+    // The number shown on the page is the real number of indexed issues.
+    supabase.from('issues').select('id', { count: 'exact', head: true }).then(({ count }) => {
+      if (!cancelled) setArticleCount(count ?? null);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   const handleSearch = (query: string) => {
@@ -64,7 +41,7 @@ const Index = () => {
           <div className="flex items-center gap-2 px-3 py-1.5 bg-transparent rounded-md">
             <Database className="w-4 h-4 text-muted-foreground" />
             <span className="text-sm text-muted-foreground">
-              {articleCount} articles indexed
+              {articleCount === null ? 'Newsletter archive' : `${articleCount} issues indexed`}
             </span>
           </div>
         </header>
@@ -84,7 +61,7 @@ const Index = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-8 animate-fade-in-up leading-relaxed" style={{ animationDelay: '200ms' }}>
-            Search {articleCount} editions of Alex Baar’s newsletter. Find ideas, firsthand observations and practical insights on marketing, retail, AI and international growth.
+            Search {articleCount === null ? 'every edition' : `${articleCount} editions`} of Alex Baar’s newsletter. Find ideas, firsthand observations and practical insights on marketing, retail, AI and international growth.
           </p>
 
           <div className="w-full max-w-3xl animate-fade-in-up" style={{ animationDelay: '300ms' }}>
@@ -104,20 +81,7 @@ const Index = () => {
               <span className="w-8 h-px bg-border" />
             </p>
             <div className="flex flex-wrap justify-start gap-2">
-              {[
-                { label: 'international expansion', icon: '🌍' },
-                { label: 'AI in retail', icon: '🤖' },
-                { label: 'cross-cultural marketing', icon: '🎯' },
-                { label: 'e-commerce Asia', icon: '🏮' },
-                { label: 'Shenzhen, China', icon: '🇨🇳' },
-                { label: 'Japan', icon: '🇯🇵' },
-                { label: 'localization', icon: '🌐' },
-                { label: 'social commerce', icon: '📱' },
-                { label: 'logistics China', icon: '📦' },
-                { label: 'consumer trends', icon: '📈' },
-                { label: 'Thailand', icon: '🇹🇭' },
-                { label: 'South Korea', icon: '🇰🇷' }
-              ].map(({ label, icon }) => (
+              {TOPIC_SUGGESTIONS.map(({ label, icon }) => (
                 <button
                   key={label}
                   onClick={() => handleSearch(label)}
@@ -160,18 +124,11 @@ const Index = () => {
         {/* Reader profile / "what jobs fit Alex" — synthesized from the indexed archive */}
         <section className="mb-16 sm:mb-24 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
           <div className="bg-card border-t-2 border-primary rounded-lg p-6 sm:p-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium mb-2">
-              <Sparkles className="w-3 h-3" />
-              Synthesized from {articleCount} editions
-            </div>
-            <p className="text-xs text-muted-foreground mb-4">
-              AI-analyzed by reading every edition in the archive.
-            </p>
             <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
               About Alex Baar
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              After {articleCount} editions, the archive reads as distinctly global-first and Asia-deep — China,
+              The archive reads as distinctly global-first and Asia-deep — China,
               Korea, Japan, SEA, India, MENA and LATAM all show up weekly — paired with a strong
               <span className="text-foreground font-medium"> European commerce</span> backbone.
               That makes the profile especially valuable as an <span className="text-foreground font-medium">inbound-to-Europe</span> bridge:

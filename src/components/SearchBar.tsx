@@ -245,7 +245,7 @@ export const SearchBar = ({
       </form>
 
       {hasSuggestions && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-elevated overflow-hidden z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="relative mt-2 w-full max-h-72 overflow-y-auto bg-card border border-border rounded-2xl shadow-elevated animate-in fade-in slide-in-from-top-1 duration-150">
           {showRecent && (
             <div className="px-4 py-2 text-xs font-body uppercase tracking-wider text-muted-foreground border-b border-border">
               Recent searches

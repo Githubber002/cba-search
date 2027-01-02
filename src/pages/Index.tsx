@@ -5,7 +5,7 @@ import bannerBg from '@/assets/banner-bg.png';
 import { SearchBar } from '@/components/SearchBar';
 import { FeaturedIssues } from '@/components/FeaturedIssues';
 import { supabase } from '@/integrations/supabase/client';
-import { TOPIC_SUGGESTIONS } from '@/lib/topics';
+import { EXAMPLE_SEARCHES, COUNTRY_SEARCHES, HOMEPAGE_TOPICS } from '@/lib/topics';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -72,28 +72,65 @@ const Index = () => {
               autoFocus
               size="large"
             />
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span className="text-muted-foreground">Try one of these</span>
+              {EXAMPLE_SEARCHES.map(query => (
+                <button
+                  key={query}
+                  type="button"
+                  onClick={() => handleSearch(query)}
+                  className="text-primary text-left hover:underline underline-offset-4"
+                >
+                  {query}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Category chips */}
-          <div className="mt-8 animate-fade-in-up max-w-3xl" style={{ animationDelay: '400ms' }}>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
+          {/* Country and topic shortcuts */}
+          <div className="mt-8 animate-fade-in-up w-full max-w-3xl space-y-6" style={{ animationDelay: '400ms' }}>
+            <section aria-labelledby="explore-country">
+              <h2 id="explore-country" className="text-xs uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
+                <span className="w-8 h-px bg-border" />
+                Explore a country
+                <span className="w-8 h-px bg-border" />
+              </h2>
+              <div className="flex flex-wrap justify-start gap-2">
+                {COUNTRY_SEARCHES.map(({ label, icon, query }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => handleSearch(query)}
+                    className="group px-3 py-1.5 bg-card rounded-md border border-border text-xs sm:text-sm text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center gap-2"
+                  >
+                    <span aria-hidden="true">{icon}</span>
+                    {label}
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section aria-labelledby="explore-topic">
+            <h2 id="explore-topic" className="text-xs uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
               <span className="w-8 h-px bg-border" />
               Explore a topic
               <span className="w-8 h-px bg-border" />
-            </p>
+            </h2>
             <div className="flex flex-wrap justify-start gap-2">
-              {TOPIC_SUGGESTIONS.map(({ label, icon }) => (
+              {HOMEPAGE_TOPICS.map(({ label, icon }) => (
                 <button
                   key={label}
+                  type="button"
                   onClick={() => handleSearch(label)}
                   className="group px-3 py-1.5 bg-card rounded-md border border-border text-xs sm:text-sm text-muted-foreground hover:text-primary hover:border-primary transition-all flex items-center gap-2"
                 >
-                  <span>{icon}</span>
+                  <span aria-hidden="true">{icon}</span>
                   {label}
                   <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                 </button>
               ))}
             </div>
+            </section>
           </div>
 
           <FeaturedIssues />

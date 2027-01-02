@@ -1,5 +1,6 @@
-# Homepage finishing touches
-- [x] Replace the About Alex Baar block with the short linked byline
-- [x] Add Good places to start: four random issues from one editable list, database titles and dates
-- [x] Check desktop and phone layouts, then run the five searches and report the top 3 results
+# Homepage search shortcuts
+- [x] Add four always-visible example searches
+- [x] Separate country and topic shortcut rows
+- [x] Rename AI answer heading while preserving sources
+- [x] Check shortcut navigation, recent searches, and desktop/mobile layout
 - Keep: search and section index unchanged; table article_metadata_refresh stays until Alex drops it

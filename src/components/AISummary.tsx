@@ -17,7 +17,7 @@ export const AISummary = ({ summary, sources, isLoading }: AISummaryProps) => {
       <div className="p-5 sm:p-7 bg-card border border-border border-l-4 border-l-primary rounded-lg animate-pulse">
         <div className="flex items-center gap-2 mb-3">
           <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium text-primary uppercase tracking-wide">What the archive says</span>
+            <span className="text-sm font-medium text-primary uppercase tracking-wide">What Alex wrote about this</span>
         </div>
         <div className="space-y-2">
           <div className="h-4 bg-primary/10 rounded w-full" />
@@ -57,7 +57,7 @@ export const AISummary = ({ summary, sources, isLoading }: AISummaryProps) => {
     <div className="p-5 sm:p-7 bg-card border border-border border-l-4 border-l-primary rounded-lg">
       <div className="flex items-center gap-2 mb-3">
         <Sparkles className="w-4 h-4 text-primary" />
-        <span className="text-sm font-medium text-primary uppercase tracking-wide">What the archive says</span>
+        <span className="text-sm font-medium text-primary uppercase tracking-wide">What Alex wrote about this</span>
       </div>
       <p className="text-foreground leading-relaxed mb-2">{renderSummaryWithCitations()}</p>
       <p className="text-xs text-muted-foreground mb-4">
